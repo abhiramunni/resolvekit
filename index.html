@@ -963,3 +963,35 @@ var intro=$('#intro');
 if(seenIntro){ intro.classList.add('quick'); }
 function hideIntro(){ intro.classList.add('gone'); setTimeout(function(){ intro.style.display='none'; },750); try{ localStorage.setItem('resolvekit_seen','1'); }catch(e){} }
 var introTimer=setTimeout(hideIntro, seenIntro?1400:4000);
+$('#introSkip').addEventListener('click',function(){ clearTimeout(introTimer); hideIntro(); });
+intro.addEventListener('click',function(e){ if(e.target===intro){ clearTimeout(introTimer); hideIntro(); } });
+
+var COACH=[
+ {t:'Pick your six goals',x:'Six is enough. One for career, one for money, one for health, one for learning, one for reading, one for life — or whatever matters to you. Each goal gets small monthly milestones, so it never stays a vague wish.'},
+ {t:'Tick one habit a day',x:'Goals are decided once. Habits are decided daily. The 7-day strip shows this week at a glance — tap today\'s column when a habit is done, and watch the streak grow.'},
+ {t:'Check in every month',x:'Once a month, rate it honestly and write one line. The roadmap shows what\'s due when, and the ring shows how far 2027 has actually come. That\'s the whole system.'}
+];
+var coachStep=0;
+function showCoach(step){
+  coachStep=step;
+  $('#coachStep').textContent=(step+1)+' of 3';
+  $('#coachTitle').textContent=COACH[step].t;
+  $('#coachText').textContent=COACH[step].x;
+  $$('#coach .dots i').forEach(function(d,i){ d.classList.toggle('on', i===step); });
+  $('#coachNext').textContent = step===2 ? 'Start planning' : 'Next';
+  $('#coach').classList.add('open');
+}
+function closeCoach(){ $('#coach').classList.remove('open'); try{ localStorage.setItem('resolvekit_coached','1'); }catch(e){} }
+$('#coachNext').addEventListener('click',function(){ if(coachStep<2) showCoach(coachStep+1); else closeCoach(); });
+$('#coachSkip').addEventListener('click',closeCoach);
+var coached=false;
+try{ coached=!!localStorage.getItem('resolvekit_coached'); }catch(e){}
+if(!coached){ setTimeout(function(){ showCoach(0); }, seenIntro?1600:4300); }
+
+/* ================= init ================= */
+renderAll();
+window.ResolveKit = {state:function(){return state;}, milestoneTotals:milestoneTotals, streak:streak, weekTicks:weekTicks, nextMilestone:nextMilestone, MONTHS:MONTHS, GUIDES:GUIDES};
+})();
+</script>
+</body>
+</html>
