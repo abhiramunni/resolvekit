@@ -839,3 +839,64 @@ function openMonth(m){
   items.forEach(function(x){
     var li=document.createElement('li');
     li.className=x.mi.done?'done':'';
+    li.dataset.mid=x.mi.id;
+    li.innerHTML='<span class="box">'+(x.mi.done?'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 2.8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>':'')+'</span><span>'+esc(x.mi.text)+' <span class="muted">· '+esc(x.g.title)+'</span></span><span class="mdate">'+(x.mi.done?'Done':'Due')+'</span>';
+    li.addEventListener('click',function(){
+      x.mi.done=!x.mi.done; save(); renderAll(); openMonth(currentMonthSheet);
+      toast(x.mi.done?'Milestone done — nice.':'Milestone reopened.');
+    });
+    list.appendChild(li);
+  });
+  if(!items.length) list.innerHTML='<li class="muted" style="cursor:default">Add a milestone to any goal and pick this month as its target.</li>';
+  $('#monthSheet').classList.add('open');
+}
+$('#msCheckin').addEventListener('click',function(){
+  $('#monthSheet').classList.remove('open');
+  $('#ciMonth').value=String(currentMonthSheet);
+  safeScroll($('#ciMonth'));
+  toast('Rate '+monthLabel(currentMonthSheet)+' below.');
+});
+$$('#monthSheet [data-close]').forEach(function(b){ b.addEventListener('click',function(){ $('#monthSheet').classList.remove('open'); }); });
+$('#monthSheet').addEventListener('click',function(e){ if(e.target===$('#monthSheet')) $('#monthSheet').classList.remove('open'); });
+
+/* ================= handlers ================= */
+(function(){
+  var sel=$('#ngMonth');
+  for(var m=1;m<=12;m++){ var o=document.createElement('option'); o.value=m; o.textContent=MONTHS[m-1]+' 2027'; sel.appendChild(o); }
+  sel.value='6';
+})();
+$('#addGoalBtn').addEventListener('click',function(){
+  var title=$('#ngTitle').value.trim();
+  if(!title){ toast('Give the goal a name first.'); return; }
+  state.goals.push({id:uid(),area:$('#ngArea').value,title:title,why:$('#ngWhy').value.trim()||'Because it matters.',target:+$('#ngMonth').value,sample:false,milestones:[]});
+  $('#ngTitle').value=''; $('#ngWhy').value='';
+  save(); renderAll(); toast('Goal added — now give it a first milestone.');
+  safeScroll($('#goalGrid'));
+});
+$('#addHabitBtn').addEventListener('click',function(){
+  var v=$('#nhText').value.trim();
+  if(!v){ toast('Type the habit first.'); return; }
+  state.habits.push({id:uid(),text:v,area:'life',sample:false,days:{}});
+  $('#nhText').value='';
+  save(); renderAll(); toast('Habit added — tick it today.');
+});
+$('#nhText').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('#addHabitBtn').click(); } });
+$('#saveCiBtn').addEventListener('click',function(){
+  if(!ciRating){ toast('Pick a rating from 1 to 5 first.'); return; }
+  var m=+$('#ciMonth').value;
+  var note=$('#ciNote').value.trim();
+  state.checkins=state.checkins.filter(function(c){return c.month!==m;});
+  state.checkins.push({month:m,rating:ciRating,note:note||'No note — just the rating.',date:dstr(new Date()),sample:false});
+  $('#ciNote').value=''; ciRating=0;
+  save(); renderAll(); toast('Check-in saved for '+monthLabel(m)+'.');
+});
+$('#saveVisionBtn').addEventListener('click',function(){
+  var w=$('#vWord').value.trim(), mt=$('#vMantra').value.trim(), fc=$('#vFocus').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+  if(w) state.word=w;
+  if(mt) state.mantra=mt;
+  if(fc.length) state.focus=fc.slice(0,3);
+  save(); renderAll(); toast('Vision board saved.');
+});
+$('#addWinBtn').addEventListener('click',function(){
+  var v=$('#nwText').value.trim();
+  if(!v){ toast('Type the win first.'); return; }
