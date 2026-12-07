@@ -703,3 +703,75 @@ function renderHabits(){
   var wt=weekTicks();
   var strip=$('#dayStrip'); strip.innerHTML='';
   var dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  wt.days.forEach(function(d,i){
+    var dt=new Date(d.ds+'T00:00:00');
+    var cell=document.createElement('div');
+    cell.className='d';
+    cell.innerHTML=dayNames[dt.getDay()]+'<b>'+dt.getDate()+'</b>'+(d.c?'<span style="color:var(--ok)">'+d.c+' done</span>':'<span>—</span>');
+    strip.appendChild(cell);
+  });
+  var list=$('#habitList'); list.innerHTML='';
+  if(!state.habits.length){ list.innerHTML='<div class="empty">No habits yet — add your first one below.</div>'; return; }
+  state.habits.forEach(function(h){
+    var row=document.createElement('div');
+    row.className='habit-row';
+    var name=document.createElement('div');
+    name.className='hname';
+    name.innerHTML=esc(h.text)+'<small>'+AREA_LABEL[h.area]+(h.sample?' · Sample':'')+'</small>';
+    var grid=document.createElement('div');
+    grid.className='tick-grid';
+    wt.days.forEach(function(d,i){
+      var b=document.createElement('button');
+      b.type='button';
+      var isToday = i===6;
+      b.className='tick'+(h.days[d.ds]?' on':'')+(isToday?' today':'');
+      b.setAttribute('aria-label',(h.days[d.ds]?'Unmark ':'Mark ')+h.text+' on '+fmtDate(d.ds));
+      b.innerHTML = h.days[d.ds] ? '<svg width="13" height="13" viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 2.8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>' : '';
+      b.addEventListener('click',function(){
+        if(h.days[d.ds]) delete h.days[d.ds]; else h.days[d.ds]=true;
+        save(); renderAll();
+      });
+      grid.appendChild(b);
+    });
+    var del=document.createElement('button');
+    del.type='button'; del.className='btn ghost small'; del.textContent='Remove';
+    del.addEventListener('click',function(){
+      state.habits=state.habits.filter(function(x){return x.id!==h.id;});
+      save(); renderAll(); toast('Habit removed.');
+    });
+    row.appendChild(name); row.appendChild(grid); row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+function renderCheckins(){
+  var sel=$('#ciMonth'); sel.innerHTML='';
+  for(var m=0;m<=12;m++){
+    var o=document.createElement('option'); o.value=m; o.textContent=monthLabel(m); sel.appendChild(o);
+  }
+  var now=new Date();
+  sel.value = now.getFullYear()===2027 ? String(now.getMonth()+1) : '0';
+  var rates=$('#ciRates'); rates.innerHTML='';
+  for(var r=1;r<=5;r++){
+    (function(r){
+      var b=document.createElement('button');
+      b.type='button'; b.className='rate'+(ciRating===r?' on':''); b.textContent=r;
+      b.setAttribute('aria-label','Rate '+r+' out of 5');
+      b.addEventListener('click',function(){ ciRating=r; renderCheckins(); });
+      rates.appendChild(b);
+    })(r);
+  }
+  $('#ciHint').textContent = ciRating ? 'Rating: '+ciRating+' / 5' : 'Rating: none yet';
+  var list=$('#ciList'); list.innerHTML='';
+  var sorted=state.checkins.slice().sort(function(a,b){return b.month-a.month;});
+  sorted.forEach(function(c){
+    var li=document.createElement('li');
+    li.innerHTML='<b>'+esc(monthLabel(c.month))+'</b> <span class="stars">'+c.rating+' / 5</span><br><span class="muted">'+esc(c.note)+'</span> <span class="muted small">· '+fmtDate(c.date)+'</span>';
+    list.appendChild(li);
+  });
+  if(!sorted.length) list.innerHTML='<li class="muted">No check-ins yet — save your first one above.</li>';
+}
+function renderVision(){
+  $('#wordYear').textContent = state.word + '.';
+  $('#mantraText').textContent = '"'+state.mantra+'"';
+  var chips=$('#focusChips'); chips.innerHTML='';
+  state.focus.forEach(function(f){
