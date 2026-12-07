@@ -62,6 +62,63 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:700}
 .streak-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .streak-pill b{color:var(--gold)}
+      {id:'g2',area:'money',title:'Build a ₹50,000 emergency fund',why:'So one bad month never becomes a crisis.',target:10,sample:true,
+       milestones:[M('g2m1','Open a separate savings account',1,false),M('g2m2','₹15,000 saved',3,false),M('g2m3','₹30,000 saved',6,false),M('g2m4','₹50,000 saved',10,false)]},
+      {id:'g3',area:'health',title:'Run 5 km without stopping',why:'To feel fit again, not just look it.',target:7,sample:true,
+       milestones:[M('g3m1','Run 2 km non-stop',1,false),M('g3m2','Run 3.5 km non-stop',4,false),M('g3m3','Run 5 km non-stop',7,false)]},
+      {id:'g4',area:'learning',title:'Speak Kannada confidently',why:'To live in Bengaluru like it is home, not a posting.',target:8,sample:true,
+       milestones:[M('g4m1','Finish 100 everyday phrases',1,false),M('g4m2','One full conversation in Kannada',4,false),M('g4m3','Order, bargain and chat — no English',8,false)]},
+      {id:'g5',area:'reading',title:'Read 12 books',why:'One book a month, every month, no excuses.',target:12,sample:true,
+       milestones:[M('g5m1','3 books finished',3,false),M('g5m2','6 books finished',6,false),M('g5m3','9 books finished',9,false),M('g5m4','12 books finished',12,false)]},
+      {id:'g6',area:'life',title:'Cook 20 new dishes',why:'So home food stops meaning the same five dishes.',target:11,sample:true,
+       milestones:[M('g6m1','5 new dishes cooked',2,false),M('g6m2','12 new dishes cooked',6,false),M('g6m3','20 new dishes cooked',11,false)]}
+    ],
+    habits:[
+      {id:'h1',text:'Apply to 1 job',area:'career',sample:true,days:{}},
+      {id:'h2',text:'Save ₹100',area:'money',sample:true,days:{}},
+      {id:'h3',text:'Read 10 pages',area:'reading',sample:true,days:{}},
+      {id:'h4',text:'Walk 30 minutes',area:'health',sample:true,days:{}},
+      {id:'h5',text:'One Kannada sentence aloud',area:'learning',sample:true,days:{}}
+    ],
+    checkins:[{month:0,rating:4,note:'Goals set, habits picked. January starts the real work.',date:D(1),sample:true}],
+    wins:[
+      {id:'w1',text:'Finished the whole 2027 plan before December ended',date:D(1),sample:true},
+      {id:'w2',text:'Applied to 3 jobs this week',date:D(2),sample:true}
+    ],
+    samples:true
+  };
+}
+function seedHabitDays(state){
+  /* Apply the seeded tick pattern relative to today (5,4,3,2,1 days ago). */
+  var t = new Date();
+  function D(n){ return dstr(addDays(t,-n)); }
+  var pattern = {h1:[5,4,3,2,1],h2:[4,3,2],h3:[5,4,3,2,1],h4:[3,2,1],h5:[2,1]};
+  state.habits.forEach(function(h){
+    if(!h.sample) return;
+    (pattern[h.id]||[]).forEach(function(n){ h.days[D(n)] = true; });
+  });
+}
+
+/* ================= state ================= */
+var KEY='resolvekit_v1';
+var state;
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ state = JSON.parse(raw); if(!state.goals) throw new Error('bad state'); return; }
+  }catch(e){ state = null; }
+  state = seedState();
+  seedHabitDays(state);
+  save();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+load();
+var filterArea = 'all';
+var ciRating = 0;
+var currentMonthSheet = 1;
+
+/* ================= computed ================= */
+function allMilestones(){ var out=[]; state.goals.forEach(function(g){ g.milestones.forEach(function(m){ out.push({goal:g,m:m}); }); }); return out; }
 function dstr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
 function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
 function fmtDate(ds){ var p=ds.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
