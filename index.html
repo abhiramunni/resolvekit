@@ -62,6 +62,54 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:700}
 .streak-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .streak-pill b{color:var(--gold)}
+.month-col li.done i{background:var(--ok)}
+.month-col li.done{color:var(--ink2);text-decoration:line-through}
+/* ---------- habits ---------- */
+.habit-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.habit-card{padding:20px}
+.day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.day-strip .d{text-align:center;font-size:12px;color:var(--ink2);font-weight:700}
+.day-strip .d b{display:block;font-family:Fraunces,serif;font-size:17px;color:var(--ink)}
+.habit-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px solid var(--line)}
+.habit-row:first-of-type{border-top:none}
+.habit-row .hname{flex:1;font-size:15px;font-weight:600}
+.habit-row .hname small{display:block;font-weight:500;color:var(--ink2);font-size:12px}
+.tick-grid{display:grid;grid-template-columns:repeat(7,26px);gap:6px}
+.tick{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;padding:0}
+.tick.on{background:var(--ok);border-color:var(--ok)}
+.tick.today{box-shadow:0 0 0 2px var(--gold)}
+.tick.future{opacity:.35;cursor:default}
+.side-card{padding:20px;text-align:center}
+.side-card .big{font-family:Fraunces,serif;font-size:52px;line-height:1;font-weight:800}
+.side-card .big small{font-size:22px;color:var(--ink2)}
+/* ---------- check-in / vision / wins ---------- */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.rate-row{display:flex;gap:8px;margin:10px 0}
+.rate{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;font-size:16px;color:var(--ink2)}
+.rate.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.check-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.check-list li{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.check-list li:first-child{border-top:none}
+.check-list .stars{color:var(--bronze);letter-spacing:2px;font-size:13px}
+.vision{padding:22px}
+.vision .word{font-family:Fraunces,serif;font-size:44px;font-weight:800;line-height:1.05}
+.vision .mantra{font-family:Fraunces,serif;font-style:italic;font-size:19px;color:var(--ink2);margin-top:8px}
+.focus-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.win-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.win-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.win-list .wdate{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+/* ---------- flatlay band ---------- */
+.band{position:relative;border-radius:22px;overflow:hidden;margin-top:44px;box-shadow:var(--shadow)}
+.band img{width:100%;height:300px;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+.band .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,23,8,.72),rgba(36,23,8,.15))}
+.band .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:32px;color:#fdf8ec;max-width:560px}
+.band .copy h2{font-size:clamp(26px,4vw,38px);color:#fdf8ec}
+.band .copy p{color:#f3e7c8;margin-top:8px}
+/* ---------- guides ---------- */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.guide{padding:20px}
+.guide h3{font-size:18px;margin-bottom:6px}
+.guide p{font-size:14px;color:var(--ink2)}
 /* ---------- stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
 .stat{padding:16px 18px}
