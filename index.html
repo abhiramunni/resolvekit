@@ -62,6 +62,43 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:700}
 .streak-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .streak-pill b{color:var(--gold)}
+function dstr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function fmtDate(ds){ var p=ds.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+function safeScroll(el){ try{ if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+var toastTimer = null;
+function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('show'); if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2600); }
+function uid(){ return 'id'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4); }
+
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var AREAS = ['career','money','health','learning','reading','life'];
+var AREA_LABEL = {career:'Career',money:'Money',health:'Health',learning:'Learning',reading:'Reading',life:'Life'};
+var YEAR = 2027;
+var COUNTDOWN_TARGET = new Date(2027,0,1,0,0,0);
+
+var GUIDES = [
+ {n:'01',t:'Make it small enough to start today',p:'"Get a job" is not a plan. "Apply to 2 jobs before lunch" is. Every goal here is broken into monthly milestones — if a milestone still feels big, split it again until the first step takes under an hour.'},
+ {n:'02',t:'One habit beats ten intentions',p:'A goal is decided once. A habit is decided every day. Pick the smallest daily action that moves the goal — one application, one page, one kilometre — and protect the streak, not the size.'},
+ {n:'03',t:'The two-day rule',p:'You will miss a day. That is normal. Never miss two days in a row — one miss is an accident, two is the start of quitting. The streak counter here restarts after a single blank day, on purpose.'},
+ {n:'04',t:'Check in monthly, not daily',p:'Daily progress is invisible; monthly progress is obvious. Rate each month honestly, write one line about it, and adjust the plan. A plan you never review is just a poster.'},
+ {n:'05',t:'Quitting a goal is allowed',p:'A goal that no longer fits your life is not a failure — it is information. Delete it, write down why in a check-in, and give the freed energy to a goal that still matters. The shame is in dragging a dead goal all year.'},
+ {n:'06',t:'Money goals need a number and a date',p:'"Save more" fails every time. "₹50,000 by October" works, because you can check it: ₹5,000 a month from January. If the number is impossible, lower the number — never hide it.'}
+];
+
+/* ================= seed data ================= */
+/* Habit seeds are relative to "today" so the 7-day strip is always right. */
+function seedState(){
+  var today = new Date();
+  function D(n){ return dstr(addDays(today,-n)); } /* n days ago */
+  function M(id,text,month,done){ return {id:id,text:text,month:month,done:!!done}; }
+  return {
+    word:'Steady',
+    mantra:'Small every day beats big someday.',
+    focus:['A job','Savings','Health'],
+    goals:[
+      {id:'g1',area:'career',title:'Land a network-engineer job',why:'So the job hunt finally ends — and the salary starts.',target:3,sample:true,
+       milestones:[M('g1m1','Apply to 10 roles',0,true),M('g1m2','3 interviews',1,false),M('g1m3','Offer in hand',3,false)]},
           <ul class="win-list" id="winList"></ul>
         </div>
       </div>
