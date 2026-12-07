@@ -775,3 +775,67 @@ function renderVision(){
   $('#mantraText').textContent = '"'+state.mantra+'"';
   var chips=$('#focusChips'); chips.innerHTML='';
   state.focus.forEach(function(f){
+    var s=document.createElement('span'); s.className='chip'; s.textContent=f; chips.appendChild(s);
+  });
+  if(document.activeElement!==$('#vWord')) $('#vWord').value=state.word;
+  if(document.activeElement!==$('#vMantra')) $('#vMantra').value=state.mantra;
+  if(document.activeElement!==$('#vFocus')) $('#vFocus').value=state.focus.join(', ');
+}
+function renderWins(){
+  var list=$('#winList'); list.innerHTML='';
+  var sorted=state.wins.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
+  sorted.forEach(function(w){
+    var li=document.createElement('li');
+    var icon=document.createElement('span');
+    icon.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;display:block"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="#b4762a" stroke-width="2"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8 21h8" stroke="#b4762a" stroke-width="2" stroke-linecap="round"/></svg>';
+    li.appendChild(icon);
+    var span=document.createElement('span'); span.textContent=w.text;
+    var date=document.createElement('span'); date.className='wdate'; date.textContent=fmtDate(w.date);
+    var del=document.createElement('button'); del.type='button'; del.className='btn ghost small'; del.textContent='×'; del.setAttribute('aria-label','Delete win');
+    del.addEventListener('click',function(){ state.wins=state.wins.filter(function(x){return x.id!==w.id;}); save(); renderAll(); });
+    li.appendChild(span); li.appendChild(date); li.appendChild(del);
+    list.appendChild(li);
+  });
+  if(!sorted.length) list.innerHTML='<li class="muted" style="background:none">No wins logged yet — your first one is closer than you think.</li>';
+}
+function renderGuides(){
+  var grid=$('#guideGrid'); grid.innerHTML='';
+  GUIDES.forEach(function(g){
+    var el=document.createElement('article');
+    el.className='card guide';
+    el.innerHTML='<span class="gnum">'+g.n+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p>';
+    grid.appendChild(el);
+  });
+}
+function renderAll(){
+  renderStats(); renderFilters(); renderGoals(); renderRoadmap(); renderHabits(); renderCheckins(); renderVision(); renderWins(); renderGuides();
+}
+
+/* ================= countdown ================= */
+function tickCountdown(){
+  var now=new Date();
+  var diff=COUNTDOWN_TARGET-now;
+  if(diff<0){ $('#cdDays').textContent='0'; $('#cdTick').textContent='2027 is here — time to start.'; return; }
+  var d=Math.floor(diff/86400000);
+  var h=Math.floor(diff%86400000/3600000);
+  var m=Math.floor(diff%3600000/60000);
+  var s=Math.floor(diff%60000/1000);
+  $('#cdDays').textContent=d;
+  $('#cdTick').textContent=d+' days · '+pad(h)+'h '+pad(m)+'m '+pad(s)+'s to go';
+}
+setInterval(tickCountdown,1000);
+tickCountdown();
+
+/* ================= month sheet ================= */
+function openMonth(m){
+  currentMonthSheet=m;
+  $('#msEyebrow').textContent = monthLabel(m);
+  $('#msTitle').textContent = m===0 ? 'Planning month — get ready' : 'What\'s due in '+MONTHS[m-1];
+  var items=[];
+  state.goals.forEach(function(g){ g.milestones.forEach(function(mi){ if(mi.month===m) items.push({g:g,mi:mi}); }); });
+  var done=items.filter(function(x){return x.mi.done;}).length;
+  $('#msSub').textContent = items.length ? done+' of '+items.length+' milestones done this month.' : 'Nothing planned this month yet.';
+  var list=$('#msList'); list.innerHTML='';
+  items.forEach(function(x){
+    var li=document.createElement('li');
+    li.className=x.mi.done?'done':'';
