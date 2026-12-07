@@ -62,6 +62,83 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:700}
 .streak-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .streak-pill b{color:var(--gold)}
+          <ul class="win-list" id="winList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- flatlay band ---------- -->
+  <section class="band">
+    <img src="resolvekit-flatlay.webp" alt="A journal with a goals checklist, brass compass and filter coffee in warm light" onerror="this.style.display='none'">
+    <div class="scrim"></div>
+    <div class="copy">
+      <span class="eyebrow" style="color:#e8c98a">The boring part is the powerful part</span>
+      <h2>A year from now, you'll wish you had started today.</h2>
+      <p>Resolutions fail in February because they were never a plan. Yours is written down, month by month, with a tick for every day. Keep the ticks going.</p>
+    </div>
+  </section>
+
+  <!-- ---------- guides ---------- -->
+  <section class="sec" id="guideSec">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Plain-words guides</span>
+        <h2>How goals actually work</h2>
+        <p class="muted">No guru talk. Six things that make the difference between a resolution and a result.</p>
+      </div>
+    </div>
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
+
+  <!-- ---------- data ---------- -->
+  <section class="sec">
+    <div class="card data-card">
+      <div>
+        <span class="eyebrow">Your data</span>
+        <h3 style="font-size:20px;margin-top:4px">This plan lives only on this device.</h3>
+        <p class="muted small">No account, no cloud. Copy the summary to keep it somewhere safe.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" id="copyBtn" type="button">Copy my 2027 plan</button>
+        <button class="btn ghost" id="removeSamplesBtn" type="button">Remove samples</button>
+        <button class="btn ghost" id="eraseBtn" type="button">Erase everything</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">ResolveKit</strong> — built for planning 2027 in December 2026. Your goals, habits and check-ins are stored in this browser only (localStorage). Sample goals are marked and removable. This is a planning tool, not a promise: a goal is done only when its milestones are.</p>
+    <p style="margin-top:8px">Made with care in Bengaluru · December 2026</p>
+  </div>
+</footer>
+
+<!-- ---------- month sheet ---------- -->
+<div class="overlay" id="monthSheet" role="dialog" aria-label="Month details">
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <span class="eyebrow" id="msEyebrow">January 2027</span>
+    <h3 id="msTitle">What's due</h3>
+    <p class="muted small" id="msSub"></p>
+    <ul class="miles" id="msList" style="margin-top:14px"></ul>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn gold" id="msCheckin" type="button">Check in on this month</button>
+      <button class="btn ghost" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+/* ================= helpers ================= */
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pad(n){ return (n<10?'0':'')+n; }
         </div>
       </div>
       <div class="card side-card">
