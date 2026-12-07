@@ -900,3 +900,66 @@ $('#saveVisionBtn').addEventListener('click',function(){
 $('#addWinBtn').addEventListener('click',function(){
   var v=$('#nwText').value.trim();
   if(!v){ toast('Type the win first.'); return; }
+  state.wins.push({id:uid(),text:v,date:dstr(new Date()),sample:false});
+  $('#nwText').value='';
+  save(); renderAll(); toast('Win logged. It counts.');
+});
+$('#nwText').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('#addWinBtn').click(); } });
+$('#jumpGoals').addEventListener('click',function(){ safeScroll($('#goalsSec')); });
+
+/* ================= copy / samples / erase ================= */
+function copyText(txt,msg){
+  function done(){ toast(msg); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){ fallbackCopy(txt); done(); });
+  } else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt){
+  try{
+    var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }catch(e){}
+}
+$('#copyBtn').addEventListener('click',function(){
+  var t=milestoneTotals();
+  var lines=['MY 2027 PLAN — ResolveKit','Word for the year: '+state.word,'Mantra: "'+state.mantra+'"','Progress: '+t.done+' of '+t.total+' milestones ('+t.pct+'%) · Streak: '+streak()+' days',''];
+  state.goals.forEach(function(g){
+    var d=g.milestones.filter(function(m){return m.done;}).length;
+    lines.push('['+AREA_LABEL[g.area].toUpperCase()+'] '+g.title+' — '+d+'/'+g.milestones.length+' done · by '+MONTHS[g.target-1]+' 2027');
+    g.milestones.forEach(function(m){ lines.push('  '+(m.done?'[x] ':'[ ] ')+m.text+' ('+(m.month===0?'Dec 2026':MONTH_SHORT[m.month-1])+')'); });
+  });
+  lines.push('','Daily habits: '+state.habits.map(function(h){return h.text;}).join(', '));
+  lines.push('Wins: '+state.wins.map(function(w){return w.text;}).join(' · '));
+  copyText(lines.join('\n'),'2027 plan copied — paste it anywhere.');
+});
+$('#removeSamplesBtn').addEventListener('click',function(){
+  if(!state.samples){ toast('No samples left to remove.'); return; }
+  state.goals=state.goals.filter(function(g){return !g.sample;});
+  state.habits=state.habits.filter(function(h){return !h.sample;});
+  state.checkins=state.checkins.filter(function(c){return !c.sample;});
+  state.wins=state.wins.filter(function(w){return !w.sample;});
+  state.samples=false;
+  save(); renderAll(); toast('Samples removed — the plan is all yours now.');
+});
+var eraseArm=false, eraseTimer=null;
+$('#eraseBtn').addEventListener('click',function(){
+  if(!eraseArm){
+    eraseArm=true; $('#eraseBtn').textContent='Tap again to erase everything';
+    eraseTimer=setTimeout(function(){ eraseArm=false; $('#eraseBtn').textContent='Erase everything'; },4000);
+    return;
+  }
+  clearTimeout(eraseTimer); eraseArm=false; $('#eraseBtn').textContent='Erase everything';
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  state=seedState(); seedHabitDays(state); save();
+  filterArea='all'; ciRating=0;
+  renderAll(); toast('Everything erased — fresh 2027, fresh plan.');
+});
+
+/* ================= intro & coach ================= */
+var seenIntro=false;
+try{ seenIntro=!!localStorage.getItem('resolvekit_seen'); }catch(e){}
+var intro=$('#intro');
+if(seenIntro){ intro.classList.add('quick'); }
+function hideIntro(){ intro.classList.add('gone'); setTimeout(function(){ intro.style.display='none'; },750); try{ localStorage.setItem('resolvekit_seen','1'); }catch(e){} }
+var introTimer=setTimeout(hideIntro, seenIntro?1400:4000);
