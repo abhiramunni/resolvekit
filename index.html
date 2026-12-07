@@ -62,6 +62,75 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:700}
 .streak-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .streak-pill b{color:var(--gold)}
+    <div class="card stat"><b id="statGoals">6</b><span>GOALS FOR 2027</span></div>
+    <div class="card stat"><b id="statMiles">20</b><span>MILESTONES PLANNED</span></div>
+    <div class="card stat"><b id="statHabits">5</b><span>DAILY HABITS</span></div>
+    <div class="card stat"><b id="statTicks">18</b><span>HABIT TICKS THIS WEEK</span></div>
+    <div class="card stat"><b id="statWins">2</b><span>WINS LOGGED</span></div>
+  </section>
+
+  <!-- ---------- goals ---------- -->
+  <section class="sec" id="goalsSec">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">My 2027 goals</span>
+        <h2>Six goals. No more, no less.</h2>
+        <p class="muted">Tap a milestone when it's done — the ring, the roadmap and the stats all move with it.</p>
+      </div>
+      <div class="filters" id="areaFilters" role="group" aria-label="Filter goals by area"></div>
+    </div>
+    <div class="goal-grid" id="goalGrid"></div>
+    <div class="card add-goal" style="margin-top:16px">
+      <span class="eyebrow">Add a goal</span>
+      <h3 style="font-size:20px;margin:6px 0 14px">What else matters in 2027?</h3>
+      <div class="grid3">
+        <div><label for="ngTitle">Goal</label><input id="ngTitle" type="text" placeholder="e.g. Clear the KTU backlogs" maxlength="70"></div>
+        <div><label for="ngArea">Area</label>
+          <select id="ngArea">
+            <option value="career">Career</option><option value="money">Money</option><option value="health">Health</option>
+            <option value="learning">Learning</option><option value="reading">Reading</option><option value="life">Life</option>
+          </select>
+        </div>
+        <div><label for="ngMonth">Finish by</label>
+          <select id="ngMonth"></select>
+        </div>
+      </div>
+      <div style="margin-top:12px"><label for="ngWhy">Why it matters (one line)</label><input id="ngWhy" type="text" placeholder="e.g. So the degree is finally clear" maxlength="90"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" id="addGoalBtn" type="button">Add goal</button>
+        <span class="muted small" style="align-self:center">A goal with no milestones is just a wish — add the first one after it appears below.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- roadmap ---------- -->
+  <section class="sec" id="roadSec">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">The 2027 roadmap</span>
+        <h2>Every milestone has a month.</h2>
+        <p class="muted">Tap any month to see what's due — and check in on how it went.</p>
+      </div>
+    </div>
+    <div class="road"><div class="road-track" id="roadTrack"></div></div>
+  </section>
+
+  <!-- ---------- habits ---------- -->
+  <section class="sec" id="habitSec">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Daily habits</span>
+        <h2>Small today. Huge by December.</h2>
+        <p class="muted">One tick a day beats a heroic week once a month. Tap today's column to mark a habit done.</p>
+      </div>
+    </div>
+    <div class="habit-wrap">
+      <div class="card habit-card">
+        <div class="day-strip" id="dayStrip"></div>
+        <div id="habitList"></div>
+        <div class="mini-form" style="margin-top:14px">
+          <input id="nhText" type="text" placeholder="Add a daily habit — e.g. No sugar in chai" maxlength="60">
+          <button class="btn" id="addHabitBtn" type="button">Add</button>
     <p id="coachText" class="muted" style="margin-top:8px">Six is enough. One for career, one for money, one for health, one for learning, one for reading, one for life — or whatever matters to you. Each goal gets small monthly milestones, so it never stays a vague wish.</p>
     <div class="dots"><i class="on"></i><i></i><i></i></div>
     <div style="display:flex;gap:10px;justify-content:flex-end">
