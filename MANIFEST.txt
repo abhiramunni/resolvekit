@@ -1,0 +1,7 @@
+ResolveKit — Your 2027, Planned Before January
+Live: https://abhiramunni.github.io/resolvekit/
+Repo: https://github.com/abhiramunni/resolvekit
+Assembled index.html bytes: 1778336
+Publish index-publish.html bytes: 60577
+Photos: resolvekit-hero.webp (707058 bytes), resolvekit-flatlay.webp (581258 bytes)
+QA: 91/91 jsdom assertions, node --check OK, zero uncaught JS errors
