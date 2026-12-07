@@ -62,100 +62,351 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:700}
 .streak-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .streak-pill b{color:var(--gold)}
-      {id:'g2',area:'money',title:'Build a ₹50,000 emergency fund',why:'So one bad month never becomes a crisis.',target:10,sample:true,
-       milestones:[M('g2m1','Open a separate savings account',1,false),M('g2m2','₹15,000 saved',3,false),M('g2m3','₹30,000 saved',6,false),M('g2m4','₹50,000 saved',10,false)]},
-      {id:'g3',area:'health',title:'Run 5 km without stopping',why:'To feel fit again, not just look it.',target:7,sample:true,
-       milestones:[M('g3m1','Run 2 km non-stop',1,false),M('g3m2','Run 3.5 km non-stop',4,false),M('g3m3','Run 5 km non-stop',7,false)]},
-      {id:'g4',area:'learning',title:'Speak Kannada confidently',why:'To live in Bengaluru like it is home, not a posting.',target:8,sample:true,
-       milestones:[M('g4m1','Finish 100 everyday phrases',1,false),M('g4m2','One full conversation in Kannada',4,false),M('g4m3','Order, bargain and chat — no English',8,false)]},
-      {id:'g5',area:'reading',title:'Read 12 books',why:'One book a month, every month, no excuses.',target:12,sample:true,
-       milestones:[M('g5m1','3 books finished',3,false),M('g5m2','6 books finished',6,false),M('g5m3','9 books finished',9,false),M('g5m4','12 books finished',12,false)]},
-      {id:'g6',area:'life',title:'Cook 20 new dishes',why:'So home food stops meaning the same five dishes.',target:11,sample:true,
-       milestones:[M('g6m1','5 new dishes cooked',2,false),M('g6m2','12 new dishes cooked',6,false),M('g6m3','20 new dishes cooked',11,false)]}
-    ],
-    habits:[
-      {id:'h1',text:'Apply to 1 job',area:'career',sample:true,days:{}},
-      {id:'h2',text:'Save ₹100',area:'money',sample:true,days:{}},
-      {id:'h3',text:'Read 10 pages',area:'reading',sample:true,days:{}},
-      {id:'h4',text:'Walk 30 minutes',area:'health',sample:true,days:{}},
-      {id:'h5',text:'One Kannada sentence aloud',area:'learning',sample:true,days:{}}
-    ],
-    checkins:[{month:0,rating:4,note:'Goals set, habits picked. January starts the real work.',date:D(1),sample:true}],
-    wins:[
-      {id:'w1',text:'Finished the whole 2027 plan before December ended',date:D(1),sample:true},
-      {id:'w2',text:'Applied to 3 jobs this week',date:D(2),sample:true}
-    ],
-    samples:true
-  };
+      /* ---------- hero ---------- */
+.hero{position:relative;border-radius:22px;overflow:hidden;margin-top:22px;box-shadow:var(--shadow)}
+.hero img{width:100%;height:440px;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-8px)}}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,23,8,.05) 40%,rgba(36,23,8,.62))}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:28px;color:#fdf8ec}
+.hero .copy h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .copy p{color:#f3e7c8;max-width:560px;margin-top:8px;font-size:16px}
+.count-card{margin-top:-34px;position:relative;z-index:2;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:0;overflow:hidden}
+.count-cell{padding:22px 24px}
+.count-cell + .count-cell{border-left:1px solid var(--line)}
+.count-cell .num{font-family:Fraunces,serif;font-size:40px;font-weight:800;line-height:1}
+.count-cell .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin-top:6px}
+.count-cell .tick{font-variant-numeric:tabular-nums;font-weight:700}
+.ring-wrap{display:flex;align-items:center;gap:14px}
+.ring-wrap svg{flex:none}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.stat{padding:16px 18px}
+.stat b{font-family:Fraunces,serif;font-size:28px;display:block;line-height:1.05}
+.stat span{font-size:12px;color:var(--ink2);font-weight:600;letter-spacing:.04em}
+/* ---------- goals ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.goal{padding:20px;display:flex;flex-direction:column;gap:12px}
+.goal-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.goal h3{font-size:21px;line-height:1.2}
+.area{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--terra);white-space:nowrap}
+.area.career{background:#f3e2c2;color:#7a4d12}.area.money{background:#e9e4c8;color:#5c621f}.area.health{background:#f6dcd2;color:#8a3418}
+.area.learning{background:#ead9c4;color:#6d4a1e}.area.reading{background:#e7dcc8;color:#54401c}.area.life{background:#f0dfc9;color:#7c3f16}
+.goal .why{color:var(--ink2);font-size:14px}
+.prog{display:flex;align-items:center;gap:12px}
+.prog .bar{flex:1;height:9px;background:var(--paper2);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a441,#c05b2e);border-radius:99px;transition:width .4s ease}
+.prog b{font-size:13px;white-space:nowrap}
+.miles{list-style:none;display:flex;flex-direction:column;gap:7px}
+.miles li{display:flex;gap:9px;align-items:flex-start;font-size:14px;cursor:pointer;padding:6px 8px;border-radius:10px}
+.miles li:hover{background:var(--soft)}
+.miles .box{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--bronze);margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff}
+.miles li.done .box{background:var(--ok);border-color:var(--ok)}
+.miles li.done span{text-decoration:line-through;color:var(--ink2)}
+.miles .mdate{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+.miles li.done .mdate{color:var(--ok);font-weight:700}
+.goal-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.mini-form{display:flex;gap:8px;margin-top:4px}
+.mini-form input{flex:1}
+.add-goal{padding:20px}
+.add-goal .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.add-goal .grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--ink2)}
+/* ---------- roadmap ---------- */
+.road{overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.road-track{display:grid;grid-auto-flow:column;grid-auto-columns:172px;gap:12px;min-width:100%}
+.month-col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:170px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.month-col:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.month-col.now{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}
+.month-col h4{font-family:Fraunces,serif;font-size:17px}
+.month-col .mcount{font-size:12px;color:var(--ink2);font-weight:700}
+.month-col ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.month-col li{font-size:12.5px;line-height:1.35;display:flex;gap:7px;align-items:flex-start}
+.month-col li i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:5px}
+.month-col li.done i{background:var(--ok)}
+.month-col li.done{color:var(--ink2);text-decoration:line-through}
+/* ---------- habits ---------- */
+.habit-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.habit-card{padding:20px}
+.day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.day-strip .d{text-align:center;font-size:12px;color:var(--ink2);font-weight:700}
+.day-strip .d b{display:block;font-family:Fraunces,serif;font-size:17px;color:var(--ink)}
+.habit-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px solid var(--line)}
+.habit-row:first-of-type{border-top:none}
+.habit-row .hname{flex:1;font-size:15px;font-weight:600}
+.habit-row .hname small{display:block;font-weight:500;color:var(--ink2);font-size:12px}
+.tick-grid{display:grid;grid-template-columns:repeat(7,26px);gap:6px}
+.tick{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;padding:0}
+.tick.on{background:var(--ok);border-color:var(--ok)}
+.tick.today{box-shadow:0 0 0 2px var(--gold)}
+.tick.future{opacity:.35;cursor:default}
+.side-card{padding:20px;text-align:center}
+.side-card .big{font-family:Fraunces,serif;font-size:52px;line-height:1;font-weight:800}
+.side-card .big small{font-size:22px;color:var(--ink2)}
+/* ---------- check-in / vision / wins ---------- */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.rate-row{display:flex;gap:8px;margin:10px 0}
+.rate{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;font-size:16px;color:var(--ink2)}
+.rate.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.check-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.check-list li{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.check-list li:first-child{border-top:none}
+.check-list .stars{color:var(--bronze);letter-spacing:2px;font-size:13px}
+.vision{padding:22px}
+.vision .word{font-family:Fraunces,serif;font-size:44px;font-weight:800;line-height:1.05}
+.vision .mantra{font-family:Fraunces,serif;font-style:italic;font-size:19px;color:var(--ink2);margin-top:8px}
+.focus-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.win-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.win-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.win-list .wdate{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+/* ---------- flatlay band ---------- */
+.band{position:relative;border-radius:22px;overflow:hidden;margin-top:44px;box-shadow:var(--shadow)}
+.band img{width:100%;height:300px;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+.band .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,23,8,.72),rgba(36,23,8,.15))}
+.band .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:32px;color:#fdf8ec;max-width:560px}
+.band .copy h2{font-size:clamp(26px,4vw,38px);color:#fdf8ec}
+.band .copy p{color:#f3e7c8;margin-top:8px}
+/* ---------- guides ---------- */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.guide{padding:20px}
+.guide h3{font-size:18px;margin-bottom:6px}
+.guide p{font-size:14px;color:var(--ink2)}
+.guide .gnum{font-family:Fraunces,serif;font-size:15px;color:var(--bronze);font-weight:800}
+/* ---------- data / footer ---------- */
+.data-card{padding:22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink2);font-size:13px}
+/* ---------- modal / sheet / coach / toast ---------- */
+.overlay{position:fixed;inset:0;background:rgba(36,23,8,.55);z-index:120;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--cream);border-radius:22px 22px 0 0;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:26px;animation:sheetUp .3s ease both}
+@keyframes sheetUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sheet h3{font-size:24px;margin-bottom:4px}
+.sheet .x{float:right;background:var(--soft);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px;line-height:1}
+.coach{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;background:rgba(36,23,8,.55);padding:20px}
+.coach.open{display:flex}
+.coach-card{background:var(--cream);border-radius:22px;max-width:460px;width:100%;padding:28px;animation:sheetUp .3s ease both}
+.coach-card .dots{display:flex;gap:6px;margin:16px 0}
+.coach-card .dots i{width:26px;height:5px;border-radius:99px;background:var(--line)}
+.coach-card .dots i.on{background:var(--terra)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:150;transition:transform .3s ease;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media (max-width:820px){
+  .count-card{grid-template-columns:1fr}
+  .count-cell + .count-cell{border-left:none;border-top:1px solid var(--line)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .habit-wrap,.split2{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:1fr}
+  .hero img{height:340px}
+  h2{font-size:25px}
+  .add-goal .grid2,.add-goal .grid3{grid-template-columns:1fr}
 }
-function seedHabitDays(state){
-  /* Apply the seeded tick pattern relative to today (5,4,3,2,1 days ago). */
-  var t = new Date();
-  function D(n){ return dstr(addDays(t,-n)); }
-  var pattern = {h1:[5,4,3,2,1],h2:[4,3,2],h3:[5,4,3,2,1],h4:[3,2,1],h5:[2,1]};
-  state.habits.forEach(function(h){
-    if(!h.sample) return;
-    (pattern[h.id]||[]).forEach(function(n){ h.days[D(n)] = true; });
-  });
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+</style>
+</head>
+<body>
+<!-- ---------- intro ---------- -->
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div class="mark" aria-hidden="true">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="22" stroke="#f7f0e1" stroke-width="2.5"/><path d="M26 10 L30 26 L26 42 L22 26 Z" fill="#f7f0e1"/><circle cx="26" cy="26" r="4" fill="#241708"/></svg>
+  </div>
+  <h1>ResolveKit</h1>
+  <p>Your 2027, planned before January.</p>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip" type="button">Skip intro</button>
+</div>
 
-/* ================= state ================= */
-var KEY='resolvekit_v1';
-var state;
-function load(){
-  try{
-    var raw = localStorage.getItem(KEY);
-    if(raw){ state = JSON.parse(raw); if(!state.goals) throw new Error('bad state'); return; }
-  }catch(e){ state = null; }
-  state = seedState();
-  seedHabitDays(state);
-  save();
-}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-load();
-var filterArea = 'all';
-var ciRating = 0;
-var currentMonthSheet = 1;
+<!-- ---------- coach ---------- -->
+<div class="coach" id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coach-card">
+    <span class="eyebrow">Quick tour · <span id="coachStep">1 of 3</span></span>
+    <h3 id="coachTitle" style="font-size:26px;margin-top:8px">Pick your six goals</h3>
+    <p id="coachText" class="muted" style="margin-top:8px">Six is enough. One for career, one for money, one for health, one for learning, one for reading, one for life — or whatever matters to you. Each goal gets small monthly milestones, so it never stays a vague wish.</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn ghost" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn gold" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
 
-/* ================= computed ================= */
-function allMilestones(){ var out=[]; state.goals.forEach(function(g){ g.milestones.forEach(function(m){ out.push({goal:g,m:m}); }); }); return out; }
-function dstr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
-function fmtDate(ds){ var p=ds.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
-function safeScroll(el){ try{ if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
-var toastTimer = null;
-function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('show'); if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2600); }
-function uid(){ return 'id'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4); }
+<!-- ---------- header ---------- -->
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="22" stroke="#f7f0e1" stroke-width="3"/><path d="M26 10 L30 26 L26 42 L22 26 Z" fill="#f7f0e1"/></svg></span>
+      <span>ResolveKit<small>YOUR 2027, PLANNED</small></span>
+    </div>
+    <span class="streak-pill" id="streakPill" title="Days in a row with at least one habit done">Streak <b id="streakNum">5</b> days</span>
+  </div>
+</header>
 
-var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-var MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-var AREAS = ['career','money','health','learning','reading','life'];
-var AREA_LABEL = {career:'Career',money:'Money',health:'Health',learning:'Learning',reading:'Reading',life:'Life'};
-var YEAR = 2027;
-var COUNTDOWN_TARGET = new Date(2027,0,1,0,0,0);
+<main class="wrap">
+  <!-- ---------- hero ---------- -->
+  <section class="hero">
+    <img src="resolvekit-hero.webp" alt="A winding road through misty tea hills at sunrise" onerror="this.style.display='none'">
+    <div class="scrim"></div>
+    <div class="copy">
+      <span class="eyebrow" style="color:#e8c98a">December 2026 · The planning month</span>
+      <h1>2027 starts soon.<br>Walk in with a plan.</h1>
+      <p>Six goals. Twenty small milestones. One habit a day. This is the year you stop saying "from next Monday" — the plan is already written.</p>
+    </div>
+  </section>
 
-var GUIDES = [
- {n:'01',t:'Make it small enough to start today',p:'"Get a job" is not a plan. "Apply to 2 jobs before lunch" is. Every goal here is broken into monthly milestones — if a milestone still feels big, split it again until the first step takes under an hour.'},
- {n:'02',t:'One habit beats ten intentions',p:'A goal is decided once. A habit is decided every day. Pick the smallest daily action that moves the goal — one application, one page, one kilometre — and protect the streak, not the size.'},
- {n:'03',t:'The two-day rule',p:'You will miss a day. That is normal. Never miss two days in a row — one miss is an accident, two is the start of quitting. The streak counter here restarts after a single blank day, on purpose.'},
- {n:'04',t:'Check in monthly, not daily',p:'Daily progress is invisible; monthly progress is obvious. Rate each month honestly, write one line about it, and adjust the plan. A plan you never review is just a poster.'},
- {n:'05',t:'Quitting a goal is allowed',p:'A goal that no longer fits your life is not a failure — it is information. Delete it, write down why in a check-in, and give the freed energy to a goal that still matters. The shame is in dragging a dead goal all year.'},
- {n:'06',t:'Money goals need a number and a date',p:'"Save more" fails every time. "₹50,000 by October" works, because you can check it: ₹5,000 a month from January. If the number is impossible, lower the number — never hide it.'}
-];
+  <section class="card count-card" aria-label="Countdown and progress">
+    <div class="count-cell">
+      <div class="num"><span id="cdDays">24</span><span style="font-size:20px;color:var(--ink2)"> days</span></div>
+      <div class="lbl">until 1 January 2027</div>
+      <div class="tick muted" id="cdTick" style="margin-top:6px;font-size:14px">—</div>
+    </div>
+    <div class="count-cell">
+      <div class="num"><span id="doneCount">1</span><span style="font-size:20px;color:var(--ink2)"> / <span id="totalCount">20</span></span></div>
+      <div class="lbl">milestones done</div>
+      <div class="muted" style="margin-top:6px;font-size:14px" id="nextMilestone">Next: 3 interviews · Jan</div>
+    </div>
+    <div class="count-cell">
+      <div class="ring-wrap">
+        <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
+          <circle cx="43" cy="43" r="36" fill="none" stroke="#efe3cb" stroke-width="9"/>
+          <circle id="yearRing" cx="43" cy="43" r="36" fill="none" stroke="#c05b2e" stroke-width="9" stroke-linecap="round" transform="rotate(-90 43 43)" stroke-dasharray="226.2" stroke-dashoffset="214.9"/>
+          <text x="43" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#2b1d12" id="yearPct">5%</text>
+        </svg>
+        <div>
+          <div style="font-weight:800">2027 progress</div>
+          <div class="muted small" id="yearSub">1 of 20 milestones done</div>
+          <button class="btn ghost small" type="button" id="jumpGoals" style="margin-top:10px">See my goals</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* ================= seed data ================= */
-/* Habit seeds are relative to "today" so the 7-day strip is always right. */
-function seedState(){
-  var today = new Date();
-  function D(n){ return dstr(addDays(today,-n)); } /* n days ago */
-  function M(id,text,month,done){ return {id:id,text:text,month:month,done:!!done}; }
-  return {
-    word:'Steady',
-    mantra:'Small every day beats big someday.',
-    focus:['A job','Savings','Health'],
-    goals:[
-      {id:'g1',area:'career',title:'Land a network-engineer job',why:'So the job hunt finally ends — and the salary starts.',target:3,sample:true,
-       milestones:[M('g1m1','Apply to 10 roles',0,true),M('g1m2','3 interviews',1,false),M('g1m3','Offer in hand',3,false)]},
+  <!-- ---------- stats ---------- -->
+  <section class="stats" aria-label="Year at a glance">
+    <div class="card stat"><b id="statGoals">6</b><span>GOALS FOR 2027</span></div>
+    <div class="card stat"><b id="statMiles">20</b><span>MILESTONES PLANNED</span></div>
+    <div class="card stat"><b id="statHabits">5</b><span>DAILY HABITS</span></div>
+    <div class="card stat"><b id="statTicks">18</b><span>HABIT TICKS THIS WEEK</span></div>
+    <div class="card stat"><b id="statWins">2</b><span>WINS LOGGED</span></div>
+  </section>
+
+  <!-- ---------- goals ---------- -->
+  <section class="sec" id="goalsSec">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">My 2027 goals</span>
+        <h2>Six goals. No more, no less.</h2>
+        <p class="muted">Tap a milestone when it's done — the ring, the roadmap and the stats all move with it.</p>
+      </div>
+      <div class="filters" id="areaFilters" role="group" aria-label="Filter goals by area"></div>
+    </div>
+    <div class="goal-grid" id="goalGrid"></div>
+    <div class="card add-goal" style="margin-top:16px">
+      <span class="eyebrow">Add a goal</span>
+      <h3 style="font-size:20px;margin:6px 0 14px">What else matters in 2027?</h3>
+      <div class="grid3">
+        <div><label for="ngTitle">Goal</label><input id="ngTitle" type="text" placeholder="e.g. Clear the KTU backlogs" maxlength="70"></div>
+        <div><label for="ngArea">Area</label>
+          <select id="ngArea">
+            <option value="career">Career</option><option value="money">Money</option><option value="health">Health</option>
+            <option value="learning">Learning</option><option value="reading">Reading</option><option value="life">Life</option>
+          </select>
+        </div>
+        <div><label for="ngMonth">Finish by</label>
+          <select id="ngMonth"></select>
+        </div>
+      </div>
+      <div style="margin-top:12px"><label for="ngWhy">Why it matters (one line)</label><input id="ngWhy" type="text" placeholder="e.g. So the degree is finally clear" maxlength="90"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" id="addGoalBtn" type="button">Add goal</button>
+        <span class="muted small" style="align-self:center">A goal with no milestones is just a wish — add the first one after it appears below.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- roadmap ---------- -->
+  <section class="sec" id="roadSec">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">The 2027 roadmap</span>
+        <h2>Every milestone has a month.</h2>
+        <p class="muted">Tap any month to see what's due — and check in on how it went.</p>
+      </div>
+    </div>
+    <div class="road"><div class="road-track" id="roadTrack"></div></div>
+  </section>
+
+  <!-- ---------- habits ---------- -->
+  <section class="sec" id="habitSec">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Daily habits</span>
+        <h2>Small today. Huge by December.</h2>
+        <p class="muted">One tick a day beats a heroic week once a month. Tap today's column to mark a habit done.</p>
+      </div>
+    </div>
+    <div class="habit-wrap">
+      <div class="card habit-card">
+        <div class="day-strip" id="dayStrip"></div>
+        <div id="habitList"></div>
+        <div class="mini-form" style="margin-top:14px">
+          <input id="nhText" type="text" placeholder="Add a daily habit — e.g. No sugar in chai" maxlength="60">
+          <button class="btn" id="addHabitBtn" type="button">Add</button>
+        </div>
+      </div>
+      <div class="card side-card">
+        <span class="eyebrow">Current streak</span>
+        <div class="big"><span id="streakBig">5</span><small> days</small></div>
+        <p class="muted small" style="margin-top:6px" id="streakNote">Every day with at least one habit ticked. Miss a day and the count restarts — miss twice and the goal slips.</p>
+        <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+          <span class="eyebrow">This week</span>
+          <div style="font-weight:800;font-size:20px;margin-top:4px"><span id="weekTicks">18</span> ticks · <span id="weekPct">51%</span></div>
+          <p class="muted small">of 35 possible ticks (5 habits × 7 days)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- check-in + vision ---------- -->
+  <section class="sec">
+    <div class="split2">
+      <div class="card" style="padding:22px">
+        <span class="eyebrow">Monthly check-in</span>
+        <h3 style="font-size:22px;margin:6px 0 4px">How is this month going?</h3>
+        <p class="muted small">One honest rating a month. No streaks to protect here — just the truth, so next month gets better.</p>
+        <div style="margin-top:14px"><label for="ciMonth">Month</label><select id="ciMonth"></select></div>
+        <div class="rate-row" id="ciRates" role="group" aria-label="Rate the month"></div>
+        <label for="ciNote">One line on the month</label>
+        <textarea id="ciNote" rows="2" placeholder="e.g. Interviews went well, saving slipped — fix it in January."></textarea>
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <button class="btn gold" id="saveCiBtn" type="button">Save check-in</button>
+          <span class="muted small" style="align-self:center" id="ciHint">Rating: none yet</span>
+        </div>
+        <ul class="check-list" id="ciList"></ul>
+      </div>
+      <div>
+        <div class="card vision">
+          <span class="eyebrow">Vision board</span>
+          <div class="word" id="wordYear">Steady.</div>
+          <div class="mantra" id="mantraText">"Small every day beats big someday."</div>
+          <div class="focus-chips" id="focusChips"></div>
+          <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div><label for="vWord">My word for 2027</label><input id="vWord" type="text" value="Steady" maxlength="18"></div>
+            <div><label for="vMantra">My mantra</label><input id="vMantra" type="text" value="Small every day beats big someday." maxlength="70"></div>
+          </div>
+          <div style="margin-top:10px"><label for="vFocus">Three focus areas (comma separated)</label><input id="vFocus" type="text" value="A job, savings, health" maxlength="60"></div>
+          <button class="btn" id="saveVisionBtn" type="button" style="margin-top:14px">Save vision board</button>
+        </div>
+        <div class="card" style="padding:22px;margin-top:16px">
+          <span class="eyebrow">Wins log</span>
+          <h3 style="font-size:22px;margin:6px 0 4px">Proof it's working</h3>
+          <p class="muted small">Write down every win, however small. On a bad week, this list is the evidence.</p>
+          <div class="mini-form">
+            <input id="nwText" type="text" placeholder="e.g. Finished 100 Kannada phrases" maxlength="80">
+            <button class="btn" id="addWinBtn" type="button">Log win</button>
+          </div>
           <ul class="win-list" id="winList"></ul>
         </div>
       </div>
@@ -233,348 +484,165 @@ var $ = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pad(n){ return (n<10?'0':'')+n; }
-        </div>
-      </div>
-      <div class="card side-card">
-        <span class="eyebrow">Current streak</span>
-        <div class="big"><span id="streakBig">5</span><small> days</small></div>
-        <p class="muted small" style="margin-top:6px" id="streakNote">Every day with at least one habit ticked. Miss a day and the count restarts — miss twice and the goal slips.</p>
-        <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
-          <span class="eyebrow">This week</span>
-          <div style="font-weight:800;font-size:20px;margin-top:4px"><span id="weekTicks">18</span> ticks · <span id="weekPct">51%</span></div>
-          <p class="muted small">of 35 possible ticks (5 habits × 7 days)</p>
-        </div>
-      </div>
-    </div>
-  </section>
+function dstr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function fmtDate(ds){ var p=ds.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+function safeScroll(el){ try{ if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+var toastTimer = null;
+function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('show'); if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2600); }
+function uid(){ return 'id'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4); }
 
-  <!-- ---------- check-in + vision ---------- -->
-  <section class="sec">
-    <div class="split2">
-      <div class="card" style="padding:22px">
-        <span class="eyebrow">Monthly check-in</span>
-        <h3 style="font-size:22px;margin:6px 0 4px">How is this month going?</h3>
-        <p class="muted small">One honest rating a month. No streaks to protect here — just the truth, so next month gets better.</p>
-        <div style="margin-top:14px"><label for="ciMonth">Month</label><select id="ciMonth"></select></div>
-        <div class="rate-row" id="ciRates" role="group" aria-label="Rate the month"></div>
-        <label for="ciNote">One line on the month</label>
-        <textarea id="ciNote" rows="2" placeholder="e.g. Interviews went well, saving slipped — fix it in January."></textarea>
-        <div style="margin-top:14px;display:flex;gap:10px">
-          <button class="btn gold" id="saveCiBtn" type="button">Save check-in</button>
-          <span class="muted small" style="align-self:center" id="ciHint">Rating: none yet</span>
-        </div>
-        <ul class="check-list" id="ciList"></ul>
-      </div>
-      <div>
-        <div class="card vision">
-          <span class="eyebrow">Vision board</span>
-          <div class="word" id="wordYear">Steady.</div>
-          <div class="mantra" id="mantraText">"Small every day beats big someday."</div>
-          <div class="focus-chips" id="focusChips"></div>
-          <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            <div><label for="vWord">My word for 2027</label><input id="vWord" type="text" value="Steady" maxlength="18"></div>
-            <div><label for="vMantra">My mantra</label><input id="vMantra" type="text" value="Small every day beats big someday." maxlength="70"></div>
-          </div>
-          <div style="margin-top:10px"><label for="vFocus">Three focus areas (comma separated)</label><input id="vFocus" type="text" value="A job, savings, health" maxlength="60"></div>
-          <button class="btn" id="saveVisionBtn" type="button" style="margin-top:14px">Save vision board</button>
-        </div>
-        <div class="card" style="padding:22px;margin-top:16px">
-          <span class="eyebrow">Wins log</span>
-          <h3 style="font-size:22px;margin:6px 0 4px">Proof it's working</h3>
-          <p class="muted small">Write down every win, however small. On a bad week, this list is the evidence.</p>
-          <div class="mini-form">
-            <input id="nwText" type="text" placeholder="e.g. Finished 100 Kannada phrases" maxlength="80">
-            <button class="btn" id="addWinBtn" type="button">Log win</button>
-          </div>
-    <div class="card stat"><b id="statGoals">6</b><span>GOALS FOR 2027</span></div>
-    <div class="card stat"><b id="statMiles">20</b><span>MILESTONES PLANNED</span></div>
-    <div class="card stat"><b id="statHabits">5</b><span>DAILY HABITS</span></div>
-    <div class="card stat"><b id="statTicks">18</b><span>HABIT TICKS THIS WEEK</span></div>
-    <div class="card stat"><b id="statWins">2</b><span>WINS LOGGED</span></div>
-  </section>
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var AREAS = ['career','money','health','learning','reading','life'];
+var AREA_LABEL = {career:'Career',money:'Money',health:'Health',learning:'Learning',reading:'Reading',life:'Life'};
+var YEAR = 2027;
+var COUNTDOWN_TARGET = new Date(2027,0,1,0,0,0);
 
-  <!-- ---------- goals ---------- -->
-  <section class="sec" id="goalsSec">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">My 2027 goals</span>
-        <h2>Six goals. No more, no less.</h2>
-        <p class="muted">Tap a milestone when it's done — the ring, the roadmap and the stats all move with it.</p>
-      </div>
-      <div class="filters" id="areaFilters" role="group" aria-label="Filter goals by area"></div>
-    </div>
-    <div class="goal-grid" id="goalGrid"></div>
-    <div class="card add-goal" style="margin-top:16px">
-      <span class="eyebrow">Add a goal</span>
-      <h3 style="font-size:20px;margin:6px 0 14px">What else matters in 2027?</h3>
-      <div class="grid3">
-        <div><label for="ngTitle">Goal</label><input id="ngTitle" type="text" placeholder="e.g. Clear the KTU backlogs" maxlength="70"></div>
-        <div><label for="ngArea">Area</label>
-          <select id="ngArea">
-            <option value="career">Career</option><option value="money">Money</option><option value="health">Health</option>
-            <option value="learning">Learning</option><option value="reading">Reading</option><option value="life">Life</option>
-          </select>
-        </div>
-        <div><label for="ngMonth">Finish by</label>
-          <select id="ngMonth"></select>
-        </div>
-      </div>
-      <div style="margin-top:12px"><label for="ngWhy">Why it matters (one line)</label><input id="ngWhy" type="text" placeholder="e.g. So the degree is finally clear" maxlength="90"></div>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn gold" id="addGoalBtn" type="button">Add goal</button>
-        <span class="muted small" style="align-self:center">A goal with no milestones is just a wish — add the first one after it appears below.</span>
-      </div>
-    </div>
-  </section>
+var GUIDES = [
+ {n:'01',t:'Make it small enough to start today',p:'"Get a job" is not a plan. "Apply to 2 jobs before lunch" is. Every goal here is broken into monthly milestones — if a milestone still feels big, split it again until the first step takes under an hour.'},
+ {n:'02',t:'One habit beats ten intentions',p:'A goal is decided once. A habit is decided every day. Pick the smallest daily action that moves the goal — one application, one page, one kilometre — and protect the streak, not the size.'},
+ {n:'03',t:'The two-day rule',p:'You will miss a day. That is normal. Never miss two days in a row — one miss is an accident, two is the start of quitting. The streak counter here restarts after a single blank day, on purpose.'},
+ {n:'04',t:'Check in monthly, not daily',p:'Daily progress is invisible; monthly progress is obvious. Rate each month honestly, write one line about it, and adjust the plan. A plan you never review is just a poster.'},
+ {n:'05',t:'Quitting a goal is allowed',p:'A goal that no longer fits your life is not a failure — it is information. Delete it, write down why in a check-in, and give the freed energy to a goal that still matters. The shame is in dragging a dead goal all year.'},
+ {n:'06',t:'Money goals need a number and a date',p:'"Save more" fails every time. "₹50,000 by October" works, because you can check it: ₹5,000 a month from January. If the number is impossible, lower the number — never hide it.'}
+];
 
-  <!-- ---------- roadmap ---------- -->
-  <section class="sec" id="roadSec">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">The 2027 roadmap</span>
-        <h2>Every milestone has a month.</h2>
-        <p class="muted">Tap any month to see what's due — and check in on how it went.</p>
-      </div>
-    </div>
-    <div class="road"><div class="road-track" id="roadTrack"></div></div>
-  </section>
-
-  <!-- ---------- habits ---------- -->
-  <section class="sec" id="habitSec">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Daily habits</span>
-        <h2>Small today. Huge by December.</h2>
-        <p class="muted">One tick a day beats a heroic week once a month. Tap today's column to mark a habit done.</p>
-      </div>
-    </div>
-    <div class="habit-wrap">
-      <div class="card habit-card">
-        <div class="day-strip" id="dayStrip"></div>
-        <div id="habitList"></div>
-        <div class="mini-form" style="margin-top:14px">
-          <input id="nhText" type="text" placeholder="Add a daily habit — e.g. No sugar in chai" maxlength="60">
-          <button class="btn" id="addHabitBtn" type="button">Add</button>
-    <p id="coachText" class="muted" style="margin-top:8px">Six is enough. One for career, one for money, one for health, one for learning, one for reading, one for life — or whatever matters to you. Each goal gets small monthly milestones, so it never stays a vague wish.</p>
-    <div class="dots"><i class="on"></i><i></i><i></i></div>
-    <div style="display:flex;gap:10px;justify-content:flex-end">
-      <button class="btn ghost" id="coachSkip" type="button">Skip tour</button>
-      <button class="btn gold" id="coachNext" type="button">Next</button>
-    </div>
-  </div>
-</div>
-
-<!-- ---------- header ---------- -->
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="22" stroke="#f7f0e1" stroke-width="3"/><path d="M26 10 L30 26 L26 42 L22 26 Z" fill="#f7f0e1"/></svg></span>
-      <span>ResolveKit<small>YOUR 2027, PLANNED</small></span>
-    </div>
-    <span class="streak-pill" id="streakPill" title="Days in a row with at least one habit done">Streak <b id="streakNum">5</b> days</span>
-  </div>
-</header>
-
-<main class="wrap">
-  <!-- ---------- hero ---------- -->
-  <section class="hero">
-    <img src="resolvekit-hero.webp" alt="A winding road through misty tea hills at sunrise" onerror="this.style.display='none'">
-    <div class="scrim"></div>
-    <div class="copy">
-      <span class="eyebrow" style="color:#e8c98a">December 2026 · The planning month</span>
-      <h1>2027 starts soon.<br>Walk in with a plan.</h1>
-      <p>Six goals. Twenty small milestones. One habit a day. This is the year you stop saying "from next Monday" — the plan is already written.</p>
-    </div>
-  </section>
-
-  <section class="card count-card" aria-label="Countdown and progress">
-    <div class="count-cell">
-      <div class="num"><span id="cdDays">24</span><span style="font-size:20px;color:var(--ink2)"> days</span></div>
-      <div class="lbl">until 1 January 2027</div>
-      <div class="tick muted" id="cdTick" style="margin-top:6px;font-size:14px">—</div>
-    </div>
-    <div class="count-cell">
-      <div class="num"><span id="doneCount">1</span><span style="font-size:20px;color:var(--ink2)"> / <span id="totalCount">20</span></span></div>
-      <div class="lbl">milestones done</div>
-      <div class="muted" style="margin-top:6px;font-size:14px" id="nextMilestone">Next: 3 interviews · Jan</div>
-    </div>
-    <div class="count-cell">
-      <div class="ring-wrap">
-        <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
-          <circle cx="43" cy="43" r="36" fill="none" stroke="#efe3cb" stroke-width="9"/>
-          <circle id="yearRing" cx="43" cy="43" r="36" fill="none" stroke="#c05b2e" stroke-width="9" stroke-linecap="round" transform="rotate(-90 43 43)" stroke-dasharray="226.2" stroke-dashoffset="214.9"/>
-          <text x="43" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#2b1d12" id="yearPct">5%</text>
-        </svg>
-        <div>
-          <div style="font-weight:800">2027 progress</div>
-          <div class="muted small" id="yearSub">1 of 20 milestones done</div>
-          <button class="btn ghost small" type="button" id="jumpGoals" style="margin-top:10px">See my goals</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- stats ---------- -->
-  <section class="stats" aria-label="Year at a glance">
-.guide .gnum{font-family:Fraunces,serif;font-size:15px;color:var(--bronze);font-weight:800}
-/* ---------- data / footer ---------- */
-.data-card{padding:22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink2);font-size:13px}
-/* ---------- modal / sheet / coach / toast ---------- */
-.overlay{position:fixed;inset:0;background:rgba(36,23,8,.55);z-index:120;display:none;align-items:flex-end;justify-content:center}
-.overlay.open{display:flex}
-.sheet{background:var(--cream);border-radius:22px 22px 0 0;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:26px;animation:sheetUp .3s ease both}
-@keyframes sheetUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
-.sheet h3{font-size:24px;margin-bottom:4px}
-.sheet .x{float:right;background:var(--soft);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px;line-height:1}
-.coach{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;background:rgba(36,23,8,.55);padding:20px}
-.coach.open{display:flex}
-.coach-card{background:var(--cream);border-radius:22px;max-width:460px;width:100%;padding:28px;animation:sheetUp .3s ease both}
-.coach-card .dots{display:flex;gap:6px;margin:16px 0}
-.coach-card .dots i{width:26px;height:5px;border-radius:99px;background:var(--line)}
-.coach-card .dots i.on{background:var(--terra)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:150;transition:transform .3s ease;max-width:90vw;text-align:center}
-#toast.show{transform:translate(-50%,0)}
-.hidden{display:none!important}
-@media (max-width:820px){
-  .count-card{grid-template-columns:1fr}
-  .count-cell + .count-cell{border-left:none;border-top:1px solid var(--line)}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .goal-grid{grid-template-columns:1fr}
-  .habit-wrap,.split2{grid-template-columns:1fr}
-  .guide-grid{grid-template-columns:1fr}
-  .hero img{height:340px}
-  h2{font-size:25px}
-  .add-goal .grid2,.add-goal .grid3{grid-template-columns:1fr}
+/* ================= seed data ================= */
+/* Habit seeds are relative to "today" so the 7-day strip is always right. */
+function seedState(){
+  var today = new Date();
+  function D(n){ return dstr(addDays(today,-n)); } /* n days ago */
+  function M(id,text,month,done){ return {id:id,text:text,month:month,done:!!done}; }
+  return {
+    word:'Steady',
+    mantra:'Small every day beats big someday.',
+    focus:['A job','Savings','Health'],
+    goals:[
+      {id:'g1',area:'career',title:'Land a network-engineer job',why:'So the job hunt finally ends — and the salary starts.',target:3,sample:true,
+       milestones:[M('g1m1','Apply to 10 roles',0,true),M('g1m2','3 interviews',1,false),M('g1m3','Offer in hand',3,false)]},
+      {id:'g2',area:'money',title:'Build a ₹50,000 emergency fund',why:'So one bad month never becomes a crisis.',target:10,sample:true,
+       milestones:[M('g2m1','Open a separate savings account',1,false),M('g2m2','₹15,000 saved',3,false),M('g2m3','₹30,000 saved',6,false),M('g2m4','₹50,000 saved',10,false)]},
+      {id:'g3',area:'health',title:'Run 5 km without stopping',why:'To feel fit again, not just look it.',target:7,sample:true,
+       milestones:[M('g3m1','Run 2 km non-stop',1,false),M('g3m2','Run 3.5 km non-stop',4,false),M('g3m3','Run 5 km non-stop',7,false)]},
+      {id:'g4',area:'learning',title:'Speak Kannada confidently',why:'To live in Bengaluru like it is home, not a posting.',target:8,sample:true,
+       milestones:[M('g4m1','Finish 100 everyday phrases',1,false),M('g4m2','One full conversation in Kannada',4,false),M('g4m3','Order, bargain and chat — no English',8,false)]},
+      {id:'g5',area:'reading',title:'Read 12 books',why:'One book a month, every month, no excuses.',target:12,sample:true,
+       milestones:[M('g5m1','3 books finished',3,false),M('g5m2','6 books finished',6,false),M('g5m3','9 books finished',9,false),M('g5m4','12 books finished',12,false)]},
+      {id:'g6',area:'life',title:'Cook 20 new dishes',why:'So home food stops meaning the same five dishes.',target:11,sample:true,
+       milestones:[M('g6m1','5 new dishes cooked',2,false),M('g6m2','12 new dishes cooked',6,false),M('g6m3','20 new dishes cooked',11,false)]}
+    ],
+    habits:[
+      {id:'h1',text:'Apply to 1 job',area:'career',sample:true,days:{}},
+      {id:'h2',text:'Save ₹100',area:'money',sample:true,days:{}},
+      {id:'h3',text:'Read 10 pages',area:'reading',sample:true,days:{}},
+      {id:'h4',text:'Walk 30 minutes',area:'health',sample:true,days:{}},
+      {id:'h5',text:'One Kannada sentence aloud',area:'learning',sample:true,days:{}}
+    ],
+    checkins:[{month:0,rating:4,note:'Goals set, habits picked. January starts the real work.',date:D(1),sample:true}],
+    wins:[
+      {id:'w1',text:'Finished the whole 2027 plan before December ended',date:D(1),sample:true},
+      {id:'w2',text:'Applied to 3 jobs this week',date:D(2),sample:true}
+    ],
+    samples:true
+  };
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+function seedHabitDays(state){
+  /* Apply the seeded tick pattern relative to today (5,4,3,2,1 days ago). */
+  var t = new Date();
+  function D(n){ return dstr(addDays(t,-n)); }
+  var pattern = {h1:[5,4,3,2,1],h2:[4,3,2],h3:[5,4,3,2,1],h4:[3,2,1],h5:[2,1]};
+  state.habits.forEach(function(h){
+    if(!h.sample) return;
+    (pattern[h.id]||[]).forEach(function(n){ h.days[D(n)] = true; });
+  });
 }
-</style>
-</head>
-<body>
-<!-- ---------- intro ---------- -->
-<div id="intro" role="dialog" aria-label="Welcome">
-  <div class="mark" aria-hidden="true">
-    <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="22" stroke="#f7f0e1" stroke-width="2.5"/><path d="M26 10 L30 26 L26 42 L22 26 Z" fill="#f7f0e1"/><circle cx="26" cy="26" r="4" fill="#241708"/></svg>
-  </div>
-  <h1>ResolveKit</h1>
-  <p>Your 2027, planned before January.</p>
-  <div class="bar"><i></i></div>
-  <button class="skip" id="introSkip" type="button">Skip intro</button>
-</div>
 
-<!-- ---------- coach ---------- -->
-<div class="coach" id="coach" role="dialog" aria-label="Quick tour">
-  <div class="coach-card">
-    <span class="eyebrow">Quick tour · <span id="coachStep">1 of 3</span></span>
-    <h3 id="coachTitle" style="font-size:26px;margin-top:8px">Pick your six goals</h3>
-.month-col li.done i{background:var(--ok)}
-.month-col li.done{color:var(--ink2);text-decoration:line-through}
-/* ---------- habits ---------- */
-.habit-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
-.habit-card{padding:20px}
-.day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
-.day-strip .d{text-align:center;font-size:12px;color:var(--ink2);font-weight:700}
-.day-strip .d b{display:block;font-family:Fraunces,serif;font-size:17px;color:var(--ink)}
-.habit-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px solid var(--line)}
-.habit-row:first-of-type{border-top:none}
-.habit-row .hname{flex:1;font-size:15px;font-weight:600}
-.habit-row .hname small{display:block;font-weight:500;color:var(--ink2);font-size:12px}
-.tick-grid{display:grid;grid-template-columns:repeat(7,26px);gap:6px}
-.tick{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;padding:0}
-.tick.on{background:var(--ok);border-color:var(--ok)}
-.tick.today{box-shadow:0 0 0 2px var(--gold)}
-.tick.future{opacity:.35;cursor:default}
-.side-card{padding:20px;text-align:center}
-.side-card .big{font-family:Fraunces,serif;font-size:52px;line-height:1;font-weight:800}
-.side-card .big small{font-size:22px;color:var(--ink2)}
-/* ---------- check-in / vision / wins ---------- */
-.split2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.rate-row{display:flex;gap:8px;margin:10px 0}
-.rate{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;font-size:16px;color:var(--ink2)}
-.rate.on{background:var(--terra);border-color:var(--terra);color:#fff}
-.check-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
-.check-list li{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
-.check-list li:first-child{border-top:none}
-.check-list .stars{color:var(--bronze);letter-spacing:2px;font-size:13px}
-.vision{padding:22px}
-.vision .word{font-family:Fraunces,serif;font-size:44px;font-weight:800;line-height:1.05}
-.vision .mantra{font-family:Fraunces,serif;font-style:italic;font-size:19px;color:var(--ink2);margin-top:8px}
-.focus-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.win-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:12px}
-.win-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px}
-.win-list .wdate{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
-/* ---------- flatlay band ---------- */
-.band{position:relative;border-radius:22px;overflow:hidden;margin-top:44px;box-shadow:var(--shadow)}
-.band img{width:100%;height:300px;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
-.band .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,23,8,.72),rgba(36,23,8,.15))}
-.band .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:32px;color:#fdf8ec;max-width:560px}
-.band .copy h2{font-size:clamp(26px,4vw,38px);color:#fdf8ec}
-.band .copy p{color:#f3e7c8;margin-top:8px}
-/* ---------- guides ---------- */
-.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.guide{padding:20px}
-.guide h3{font-size:18px;margin-bottom:6px}
-.guide p{font-size:14px;color:var(--ink2)}
-/* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
-.stat{padding:16px 18px}
-.stat b{font-family:Fraunces,serif;font-size:28px;display:block;line-height:1.05}
-.stat span{font-size:12px;color:var(--ink2);font-weight:600;letter-spacing:.04em}
-/* ---------- goals ---------- */
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.goal{padding:20px;display:flex;flex-direction:column;gap:12px}
-.goal-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.goal h3{font-size:21px;line-height:1.2}
-.area{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--terra);white-space:nowrap}
-.area.career{background:#f3e2c2;color:#7a4d12}.area.money{background:#e9e4c8;color:#5c621f}.area.health{background:#f6dcd2;color:#8a3418}
-.area.learning{background:#ead9c4;color:#6d4a1e}.area.reading{background:#e7dcc8;color:#54401c}.area.life{background:#f0dfc9;color:#7c3f16}
-.goal .why{color:var(--ink2);font-size:14px}
-.prog{display:flex;align-items:center;gap:12px}
-.prog .bar{flex:1;height:9px;background:var(--paper2);border-radius:99px;overflow:hidden}
-.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a441,#c05b2e);border-radius:99px;transition:width .4s ease}
-.prog b{font-size:13px;white-space:nowrap}
-.miles{list-style:none;display:flex;flex-direction:column;gap:7px}
-.miles li{display:flex;gap:9px;align-items:flex-start;font-size:14px;cursor:pointer;padding:6px 8px;border-radius:10px}
-.miles li:hover{background:var(--soft)}
-.miles .box{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--bronze);margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff}
-.miles li.done .box{background:var(--ok);border-color:var(--ok)}
-.miles li.done span{text-decoration:line-through;color:var(--ink2)}
-.miles .mdate{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
-.miles li.done .mdate{color:var(--ok);font-weight:700}
-.goal-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.mini-form{display:flex;gap:8px;margin-top:4px}
-.mini-form input{flex:1}
-.add-goal{padding:20px}
-.add-goal .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.add-goal .grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-.empty{border:1.5px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--ink2)}
-/* ---------- roadmap ---------- */
-.road{overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
-.road-track{display:grid;grid-auto-flow:column;grid-auto-columns:172px;gap:12px;min-width:100%}
-.month-col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:170px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
-.month-col:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.month-col.now{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}
-.month-col h4{font-family:Fraunces,serif;font-size:17px}
-.month-col .mcount{font-size:12px;color:var(--ink2);font-weight:700}
-.month-col ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:7px}
-.month-col li{font-size:12.5px;line-height:1.35;display:flex;gap:7px;align-items:flex-start}
-.month-col li i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:5px}
-/* ---------- hero ---------- */
-.hero{position:relative;border-radius:22px;overflow:hidden;margin-top:22px;box-shadow:var(--shadow)}
-.hero img{width:100%;height:440px;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-8px)}}
-.hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,23,8,.05) 40%,rgba(36,23,8,.62))}
-.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:28px;color:#fdf8ec}
-.hero .copy h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero .copy p{color:#f3e7c8;max-width:560px;margin-top:8px;font-size:16px}
-.count-card{margin-top:-34px;position:relative;z-index:2;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:0;overflow:hidden}
-.count-cell{padding:22px 24px}
-.count-cell + .count-cell{border-left:1px solid var(--line)}
-.count-cell .num{font-family:Fraunces,serif;font-size:40px;font-weight:800;line-height:1}
-.count-cell .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin-top:6px}
-.count-cell .tick{font-variant-numeric:tabular-nums;font-weight:700}
-.ring-wrap{display:flex;align-items:center;gap:14px}
-.ring-wrap svg{flex:none}
+/* ================= state ================= */
+var KEY='resolvekit_v1';
+var state;
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ state = JSON.parse(raw); if(!state.goals) throw new Error('bad state'); return; }
+  }catch(e){ state = null; }
+  state = seedState();
+  seedHabitDays(state);
+  save();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+load();
+var filterArea = 'all';
+var ciRating = 0;
+var currentMonthSheet = 1;
+
+/* ================= computed ================= */
+function allMilestones(){ var out=[]; state.goals.forEach(function(g){ g.milestones.forEach(function(m){ out.push({goal:g,m:m}); }); }); return out; }
+function milestoneTotals(){ var all=allMilestones(); var done=all.filter(function(x){return x.m.done;}).length; return {total:all.length,done:done,pct:all.length?Math.round(done/all.length*100):0}; }
+function streak(){
+  var n=0, d=addDays(new Date(),-1); /* count back from yesterday */
+  while(true){
+    var ds=dstr(d), any=false;
+    state.habits.forEach(function(h){ if(h.days[ds]) any=true; });
+    if(!any) break;
+    n++; d=addDays(d,-1);
+    if(n>370) break;
+  }
+  return n;
+}
+function weekTicks(){
+  var days=[], total=0;
+  for(var i=6;i>=0;i--){ var ds=dstr(addDays(new Date(),-i)); var c=0; state.habits.forEach(function(h){ if(h.days[ds]) c++; }); days.push({ds:ds,c:c}); total+=c; }
+  return {days:days,total:total,possible:state.habits.length*7};
+}
+function nextMilestone(){
+  var all=allMilestones().filter(function(x){return !x.m.done;});
+  if(!all.length) return 'Every milestone done — what a year.';
+  all.sort(function(a,b){ return a.m.month-b.m.month; });
+  var x=all[0];
+  return 'Next: '+x.m.text+' · '+(x.m.month===0?'Dec 2026':MONTH_SHORT[x.m.month-1]);
+}
+function monthLabel(m){ return m===0 ? 'Dec 2026 · Planning' : MONTHS[m-1]+' 2027'; }
+
+/* ================= render ================= */
+function renderStats(){
+  var t=milestoneTotals(), wt=weekTicks();
+  $('#statGoals').textContent = state.goals.length;
+  $('#statMiles').textContent = t.total;
+  $('#statHabits').textContent = state.habits.length;
+  $('#statTicks').textContent = wt.total;
+  $('#statWins').textContent = state.wins.length;
+  $('#streakNum').textContent = streak();
+  $('#streakBig').textContent = streak();
+  $('#weekTicks').textContent = wt.total;
+  $('#weekPct').textContent = (wt.possible?Math.round(wt.total/wt.possible*100):0)+'%';
+  $('#doneCount').textContent = t.done;
+  $('#totalCount').textContent = t.total;
+  $('#yearPct').textContent = t.pct+'%';
+  $('#yearSub').textContent = t.done+' of '+t.total+' milestones done';
+  $('#yearRing').setAttribute('stroke-dashoffset', (226.2*(1-t.pct/100)).toFixed(1));
+  $('#nextMilestone').textContent = nextMilestone();
+}
+function renderFilters(){
+  var wrap=$('#areaFilters'); wrap.innerHTML='';
+  var mk=function(val,label){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'+(filterArea===val?' on':''); b.textContent=label;
+    b.onclick=function(){ filterArea=val; renderFilters(); renderGoals(); };
+    wrap.appendChild(b);
+  };
+  mk('all','All areas');
+  AREAS.forEach(function(a){ mk(a, AREA_LABEL[a]); });
+}
+function goalCard(g){
+  var total=g.milestones.length, done=g.milestones.filter(function(m){return m.done;}).length;
+  var pct=total?Math.round(done/total*100):0;
+  var el=document.createElement('article');
+  el.className='card goal';
+  el.dataset.goalId=g.id;
+  var milesHtml = g.milestones.map(function(m){
+    return '<li class="'+(m.done?'done':'')+'" data-mid="'+m.id+'"><span class="box">'+(m.done?'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 2.8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>':'')+'</span><span>'+esc(m.text)+'</span><span class="mdate">'+(m.done?'Done':(m.month===0?'Dec 2026':MONTH_SHORT[m.month-1]))+'</span></li>';
+  }).join('');
+  el.innerHTML =
+    '<div class="goal-top"><h3>'+esc(g.title)+'</h3><span class="area '+g.area+'">'+AREA_LABEL[g.area]+'</span></div>'+
+    '<p class="why">'+esc(g.why)+'</p>'+
