@@ -646,3 +646,60 @@ function goalCard(g){
   el.innerHTML =
     '<div class="goal-top"><h3>'+esc(g.title)+'</h3><span class="area '+g.area+'">'+AREA_LABEL[g.area]+'</span></div>'+
     '<p class="why">'+esc(g.why)+'</p>'+
+    '<div class="prog"><div class="bar"><i style="width:'+pct+'%"></i></div><b>'+done+' of '+total+' · '+pct+'%</b></div>'+
+    '<ul class="miles">'+milesHtml+'</ul>'+
+    '<div class="mini-form"><input type="text" placeholder="Add a milestone for this goal" maxlength="70" aria-label="Add a milestone"><button class="btn ghost small" type="button">Add step</button></div>'+
+    '<div class="goal-foot"><span class="muted small">Finish by <b>'+MONTHS[g.target-1]+' 2027</b>'+(g.sample?' · Sample goal':'')+'</span>'+
+    '<button class="btn ghost small" type="button" data-delgoal style="margin-left:auto">Remove goal</button></div>';
+  el.querySelectorAll('.miles li').forEach(function(li){
+    li.addEventListener('click',function(){
+      var mid=li.dataset.mid;
+      g.milestones.forEach(function(m){ if(m.id===mid) m.done=!m.done; });
+      save(); renderAll();
+      toast(g.milestones.filter(function(m){return m.id===mid;})[0].done ? 'Milestone done — nice.' : 'Milestone reopened.');
+    });
+  });
+  var inp=el.querySelector('.mini-form input'), btn=el.querySelector('.mini-form button');
+  btn.addEventListener('click',function(){
+    var v=inp.value.trim(); if(!v){ toast('Type the milestone first.'); return; }
+    g.milestones.push({id:uid(),text:v,month:g.target,done:false});
+    save(); renderAll(); toast('Milestone added for '+MONTH_SHORT[g.target-1]+'.');
+  });
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
+  el.querySelector('[data-delgoal]').addEventListener('click',function(){
+    state.goals = state.goals.filter(function(x){ return x.id!==g.id; });
+    save(); renderAll(); toast('Goal removed.');
+  });
+  return el;
+}
+function renderGoals(){
+  var grid=$('#goalGrid'); grid.innerHTML='';
+  var list=state.goals.filter(function(g){ return filterArea==='all' || g.area===filterArea; });
+  if(!list.length){
+    grid.innerHTML='<div class="empty" style="grid-column:1/-1">No goals in this area yet — add one below.</div>';
+    return;
+  }
+  list.forEach(function(g){ grid.appendChild(goalCard(g)); });
+}
+function renderRoadmap(){
+  var track=$('#roadTrack'); track.innerHTML='';
+  var today=new Date();
+  for(var m=0;m<=12;m++){
+    var col=document.createElement('div');
+    col.className='month-col'+((m===0 && today.getFullYear()===2026 && today.getMonth()===11) || (m>0 && today.getFullYear()===2027 && today.getMonth()===m-1) ? ' now':'');
+    col.dataset.month=m;
+    var items=[];
+    state.goals.forEach(function(g){ g.milestones.forEach(function(mi){ if(mi.month===m) items.push({g:g,mi:mi}); }); });
+    items.sort(function(a,b){ return (a.mi.done?1:0)-(b.mi.done?1:0); });
+    var lis = items.length ? items.map(function(x){
+      return '<li class="'+(x.mi.done?'done':'')+'"><i></i><span>'+esc(x.mi.text)+' <span class="muted">· '+esc(x.g.title)+'</span></span></li>';
+    }).join('') : '<li><i style="background:var(--line)"></i><span class="muted">Nothing planned — add a milestone.</span></li>';
+    col.innerHTML='<h4>'+(m===0?'Dec 2026':MONTHS[m-1])+'</h4><div class="mcount">'+items.length+' milestone'+(items.length===1?'':'s')+(m===0?' · planning':'')+'</div><ul>'+lis+'</ul>';
+    col.addEventListener('click',function(mm){ return function(){ openMonth(mm); }; }(m));
+    track.appendChild(col);
+  }
+}
+function renderHabits(){
+  var wt=weekTicks();
+  var strip=$('#dayStrip'); strip.innerHTML='';
+  var dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
