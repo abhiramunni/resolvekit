@@ -62,6 +62,67 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:700}
 .streak-pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .streak-pill b{color:var(--gold)}
+    <p id="coachText" class="muted" style="margin-top:8px">Six is enough. One for career, one for money, one for health, one for learning, one for reading, one for life — or whatever matters to you. Each goal gets small monthly milestones, so it never stays a vague wish.</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn ghost" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn gold" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- header ---------- -->
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="22" stroke="#f7f0e1" stroke-width="3"/><path d="M26 10 L30 26 L26 42 L22 26 Z" fill="#f7f0e1"/></svg></span>
+      <span>ResolveKit<small>YOUR 2027, PLANNED</small></span>
+    </div>
+    <span class="streak-pill" id="streakPill" title="Days in a row with at least one habit done">Streak <b id="streakNum">5</b> days</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ---------- hero ---------- -->
+  <section class="hero">
+    <img src="resolvekit-hero.webp" alt="A winding road through misty tea hills at sunrise" onerror="this.style.display='none'">
+    <div class="scrim"></div>
+    <div class="copy">
+      <span class="eyebrow" style="color:#e8c98a">December 2026 · The planning month</span>
+      <h1>2027 starts soon.<br>Walk in with a plan.</h1>
+      <p>Six goals. Twenty small milestones. One habit a day. This is the year you stop saying "from next Monday" — the plan is already written.</p>
+    </div>
+  </section>
+
+  <section class="card count-card" aria-label="Countdown and progress">
+    <div class="count-cell">
+      <div class="num"><span id="cdDays">24</span><span style="font-size:20px;color:var(--ink2)"> days</span></div>
+      <div class="lbl">until 1 January 2027</div>
+      <div class="tick muted" id="cdTick" style="margin-top:6px;font-size:14px">—</div>
+    </div>
+    <div class="count-cell">
+      <div class="num"><span id="doneCount">1</span><span style="font-size:20px;color:var(--ink2)"> / <span id="totalCount">20</span></span></div>
+      <div class="lbl">milestones done</div>
+      <div class="muted" style="margin-top:6px;font-size:14px" id="nextMilestone">Next: 3 interviews · Jan</div>
+    </div>
+    <div class="count-cell">
+      <div class="ring-wrap">
+        <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
+          <circle cx="43" cy="43" r="36" fill="none" stroke="#efe3cb" stroke-width="9"/>
+          <circle id="yearRing" cx="43" cy="43" r="36" fill="none" stroke="#c05b2e" stroke-width="9" stroke-linecap="round" transform="rotate(-90 43 43)" stroke-dasharray="226.2" stroke-dashoffset="214.9"/>
+          <text x="43" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#2b1d12" id="yearPct">5%</text>
+        </svg>
+        <div>
+          <div style="font-weight:800">2027 progress</div>
+          <div class="muted small" id="yearSub">1 of 20 milestones done</div>
+          <button class="btn ghost small" type="button" id="jumpGoals" style="margin-top:10px">See my goals</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- stats ---------- -->
+  <section class="stats" aria-label="Year at a glance">
 .guide .gnum{font-family:Fraunces,serif;font-size:15px;color:var(--bronze);font-weight:800}
 /* ---------- data / footer ---------- */
 .data-card{padding:22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
